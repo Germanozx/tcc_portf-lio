@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanban - TCC</title>
+<link rel="stylesheet" href="css/kanban.css">
+<script src="js/kanban.js" defer></script>
+
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">T C C</div>
+  <div class="menu">
+    <a href="index.html">Voltar</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <h1 class="title">Quadro Kanban</h1>
+
+  <!-- ADD CARD -->
+  <div class="add-form">
+    <input type="text" id="cardInput" placeholder="Nova tarefa...">
+    <select id="colSelect">
+      <option value="todo">A Fazer</option>
+      <option value="doing">Em Andamento</option>
+      <option value="done">Concluído</option>
+    </select>
+    <button onclick="addCard()">+ Adicionar</button>
+  </div>
+
+  <!-- BOARD -->
+  <div class="board">
+
+    <!-- A FAZER -->
+    <div class="column" id="todo" ondragover="onDragOver(event)" ondrop="onDrop(event,'todo')" ondragleave="onDragLeave(event)">
+      <div class="col-header">
+        <h2>📋 A Fazer</h2>
+        <span class="col-badge" id="badge-todo">0</span>
+      </div>
+      <div class="cards" id="cards-todo">
+        <div class="empty-state"><span>📌</span>Nenhuma tarefa ainda</div>
+      </div>
+    </div>
+
+    <!-- EM ANDAMENTO -->
+    <div class="column" id="doing" ondragover="onDragOver(event)" ondrop="onDrop(event,'doing')" ondragleave="onDragLeave(event)">
+      <div class="col-header">
+        <h2>⚙️ Em Andamento</h2>
+        <span class="col-badge" id="badge-doing">0</span>
+      </div>
+      <div class="cards" id="cards-doing">
+        <div class="empty-state"><span>🔧</span>Nenhuma tarefa em progresso</div>
+      </div>
+    </div>
+
+    <!-- CONCLUÍDO -->
+    <div class="column" id="done" ondragover="onDragOver(event)" ondrop="onDrop(event,'done')" ondragleave="onDragLeave(event)">
+      <div class="col-header">
+        <h2>✅ Concluído</h2>
+        <span class="col-badge" id="badge-done">0</span>
+      </div>
+      <div class="cards" id="cards-done">
+        <div class="empty-state"><span>🎉</span>Nenhuma tarefa concluída</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reservar | Espaço Zanata</title>
+    
+
+    <link rel="stylesheet" href="css/reserva.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            🌊 <span>Espaço Zanata</span>
+        </div>
+
+        <nav>
+
+            <a href="projeto.html">Início</a>
+            <a href="projeto.html#galeria">Galeria</a>
+            <a href="projeto.html#valores">Valores</a>
+            <a href="reserva.html" class="ativo">Reservar</a>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero-reserva">
+
+        <div class="hero-text">
+
+            <h1>Faça sua Reserva</h1>
+
+            <p>
+                Escolha a melhor data para aproveitar momentos inesquecíveis
+                com sua família e amigos.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CONTAINER ================= -->
+
+    <main class="container-reserva">
+
+        <!-- ================= FORMULÁRIO ================= -->
+
+        <section class="card-formulario">
+
+            <h2>Dados da Reserva</h2>
+
+            <p class="subtitulo">
+                Preencha os campos abaixo.
+            </p>
+
+            <form id="reservaForm">
+
+                <div class="campo">
+
+                    <label>Nome completo</label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Digite seu nome"
+                        required>
+
+                </div>
+
+                <div class="linha">
+
+                    <div class="campo">
+
+                        <label>WhatsApp</label>
+
+                        <input
+                            type="tel"
+                            id="telefone"
+                            placeholder="(19) 99999-9999"
+                            required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Pessoas</label>
+
+                        <input
+                            type="number"
+                            id="pessoas"
+                            min="1"
+                            value="2"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="linha">
+
+                    <div class="campo">
+
+                        <label>Data da Reserva</label>
+
+                        <input
+                            type="date"
+                            id="data"
+                            required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Tipo</label>
+
+                        <select id="tipo">
+
+                            <option
+                                value="Day Use"
+                                data-preco="R$ 350">
+
+                                Day Use
+
+                            </option>
+
+                            <option
+                                value="Fim de Semana"
+                                data-preco="R$ 900">
+
+                                Fim de Semana
+
+                            </option>
+
+                            <option
+                                value="Evento"
+                                data-preco="Sob orçamento">
+
+                                Evento
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Observações</label>
+
+                    <textarea
+                        id="mensagem"
+                        placeholder="Escreva alguma informação importante..."></textarea>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn-reservar">
+
+                    Solicitar Reserva
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ================= RESUMO ================= -->
+
+        <aside class="card-resumo">
+
+            <h2>Resumo</h2>
+
+            <div class="item">
+
+                <span>Tipo</span>
+
+                <strong id="tipoResumo">
+
+                    Day Use
+
+                </strong>
+
+            </div>
+
+            <div class="item">
+
+                <span>Pessoas</span>
+
+                <strong id="pessoasResumo">
+
+                    2
+
+                </strong>
+
+            </div>
+
+            <div class="item">
+
+                <span>Data</span>
+
+                <strong id="dataResumo">
+
+                    --
+
+                </strong>
+
+            </div>
+
+            <div class="preco">
+
+                <small>Valor</small>
+
+                <h1 id="precoResumo">
+
+                    R$ 350
+
+                </h1>
+
+            </div>
+
+           
+        </aside>
+
+    </main>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>© 2026 Espaço Zanata • Todos os direitos reservados.</p>
+    
+        </footer>
+    
+        <!-- ================= SCRIPT ================= -->
+    
+        <script>
+    
+            const tipo = document.getElementById("tipo");
+            const pessoas = document.getElementById("pessoas");
+            const data = document.getElementById("data");
+    
+            const tipoResumo = document.getElementById("tipoResumo");
+            const pessoasResumo = document.getElementById("pessoasResumo");
+            const dataResumo = document.getElementById("dataResumo");
+            const precoResumo = document.getElementById("precoResumo");
+    
+            function atualizarResumo() {
+    
+                const opcao = tipo.options[tipo.selectedIndex];
+    
+                tipoResumo.textContent = opcao.value;
+                precoResumo.textContent = opcao.dataset.preco;
+                pessoasResumo.textContent = pessoas.value;
+    
+                if (data.value != "") {
+    
+                    const partes = data.value.split("-");
+    
+                    dataResumo.textContent =
+                        partes[2] + "/" +
+                        partes[1] + "/" +
+                        partes[0];
+    
+                } else {
+    
+                    dataResumo.textContent = "--";
+    
+                }
+    
+            }
+    
+            tipo.addEventListener("change", atualizarResumo);
+            pessoas.addEventListener("input", atualizarResumo);
+            data.addEventListener("change", atualizarResumo);
+    
+            atualizarResumo();
+    
+            document
+                .getElementById("reservaForm")
+                .addEventListener("submit", function (e) {
+    
+                    e.preventDefault();
+    
+                    const nome = document.getElementById("nome").value;
+                    const telefone = document.getElementById("telefone").value;
+                    const observacoes = document.getElementById("mensagem").value;
+    
+                    const mensagem =
+    `Olá! Gostaria de fazer uma reserva no Espaço Zanata.
+    
+     Nome: ${nome}
+    
+     WhatsApp: ${telefone}
+    
+     Data: ${dataResumo.textContent}
+    
+     Pessoas: ${pessoas.value}
+    
+     Tipo: ${tipo.value}
+    
+     Observações:
+    ${observacoes}`;
+    
+                    const numero = "5519994510756";
+    
+                    window.open(
+    
+                        `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`,
+    
+                        "_blank"
+    
+                    );
+    
+                });
+    
+        </script>
+    
+    </body>
+    
+    </html>
